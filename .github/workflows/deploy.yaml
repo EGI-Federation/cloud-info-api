@@ -127,7 +127,8 @@ jobs:
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: |
           cd deploy
-          ansible-galaxy install -r galaxy-requirements.yaml
+          # disable the installation as there is nothing to install
+          # ansible-galaxy install -r galaxy-requirements.yaml 
           echo "${{ secrets.CLOUDS_YAML }}" > clouds.yaml
           echo "${{ secrets.SSH_KEY }}" > ansible_key
           cat << EOF > inventory
