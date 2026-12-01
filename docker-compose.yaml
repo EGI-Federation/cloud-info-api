@@ -57,8 +57,8 @@ services:
     environment:
       - MINIO_ROOT_USER=${MINIO_ROOT_USER}
       - MINIO_ROOT_PASSWORD=${MINIO_ROOT_PASSWORD}
-      - MINIO_SERVER_URL=${S3_URL}
-      - MINIO_BROWSER_REDIRECT_URL=${S3_CONSOLE_URL}
+      - MINIO_SERVER_URL=https://${S3_URL}
+      - MINIO_BROWSER_REDIRECT_URL=https://${S3_CONSOLE_URL}
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.minio.service=minio"
