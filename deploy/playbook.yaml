@@ -89,7 +89,17 @@
           MINIO_ROOT_USER="{{ minio_root_user }}"
           S3_URL="s3.ops.fedcloud.eu"
           S3_CONSOLE_URL="s3-console.ops.fedcloud.eu"
+	  AWS_ACCESS_KEY="{{ s3_access_key }}"
+          AWS_SECRET_KEY="{{ s3_secret_key }}"
+          S3_BUCKET=cloud-info
         dest: /cloud-info-api/.env
+
+    - name: Install dependencies
+      ansible.builtin.apt:
+        pkg:
+          - python3-openstackclient
+          - rclone
+        state: present
 
     - name: Install OpenStack client
       ansible.builtin.apt:
