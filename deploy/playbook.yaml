@@ -89,7 +89,17 @@
           MINIO_ROOT_USER="{{ minio_root_user }}"
           S3_URL="s3.ops.fedcloud.eu"
           S3_CONSOLE_URL="s3-console.ops.fedcloud.eu"
+          AWS_ACCESS_KEY="{{ s3_access_key }}"
+          AWS_SECRET_KEY="{{ s3_secret_key }}"
+          S3_BUCKET=cloud-info
         dest: /cloud-info-api/.env
+
+    - name: Install dependencies
+      ansible.builtin.apt:
+        pkg:
+          - python3-openstackclient
+          - rclone
+        state: present
 
     - name: Install OpenStack client
       ansible.builtin.apt:
@@ -112,6 +122,7 @@
         name: cloud-info-fetcher
         minute: "*/10"
         job: >
+          set -a; source /cloud-info-api/.env || exit 1; set +a;
           /cloud-info-api/deploy/fetch-info.sh /var/lib/cloud-info 2>&1 | logger
           -t fetch-info
 
