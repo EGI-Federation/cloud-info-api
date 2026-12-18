@@ -10,6 +10,7 @@ CLOUD_INFO_DIR="$1"
 SCRIPT_DIR=$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")
 if [ -f "$SCRIPT_DIR/../.env" ]; then
 	set -o allexport
+	# shellcheck source=/dev/null
 	source "$SCRIPT_DIR/../.env" set
 	set +o allexport
 fi
