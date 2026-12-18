@@ -122,6 +122,9 @@
         name: cloud-info-fetcher
         minute: "*/10"
         job: >
+          set -a
+          source /cloud-info-api/.env
+          set +a
           /cloud-info-api/deploy/fetch-info.sh /var/lib/cloud-info 2>&1 | logger
           -t fetch-info
 
